@@ -1,0 +1,10 @@
+[gd_resource type="LSystem" format=3 uid="uid://b4q6g8n5rjx2v"]
+
+[resource]
+axiom = "F"
+rules = {
+"F": "FF+[+F-F-F]-[-F+F+F]"
+}
+sunDir = Vector3(-0.140021, 0.990149, 0)
+resource_local_to_scene = true
+resource_name = "Bushy_Tree"

@@ -1,0 +1,88 @@
+[gd_scene load_steps=8 format=3 uid="uid://dl2p8vv16bkg6"]
+
+[ext_resource type="Script" uid="uid://dywrie2vj6h3c" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://dift3bvdiu1ey" path="res://simple-free-look-camera-4-cf0bc21bfd15940b18ec42e3c6cae1ad385284c4/camera.gd" id="1_ig7tw"]
+[ext_resource type="LSystem" uid="uid://b4q6g8n5rjx2v" path="res://l_system2.tres" id="4_n3k2p"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_earth"]
+albedo_color = Color(0.478431, 0.337255, 0.219608, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_stream"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 4, 0, 4, -40, 0, -20, -4, 0, -4, 4, 0, 4, -30, 0, -10, -4, 0, -4, 4, 0, 4, -20, 0, -16, -4, 0, -4, 4, 0, 4, -10, 0, -8, -4, 0, -4, 4, 0, 4, 0, 0, -12, -4, 0, -4, 4, 0, 4, 10, 0, -4, -4, 0, -4, 0, 0, 0, 20, 0, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+transparency = 1
+albedo_color = Color(0.2, 0.4, 0.8, 0.7)
+metallic = 0.3
+roughness = 0.1
+
+[sub_resource type="Environment" id="Environment_yvxqw"]
+background_mode = 1
+background_color = Color(0.529412, 0.807843, 0.921569, 1)
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+adjustment_enabled = true
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.654541, -3.27261, 0)
+script = ExtResource("1_0xm2m")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94929, 5)
+visible = false
+fov = 90.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 14.6984, 10, -1.95113)
+visible = false
+spot_range = 30.921
+spot_angle = 57.24
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+size = Vector3(100, 0.1, 100)
+material = SubResource("StandardMaterial3D_earth")
+
+[node name="Stream" type="Path3D" parent="."]
+curve = SubResource("Curve3D_stream")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Stream"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.27824, 3.08032, -1.81382)
+polygon = PackedVector2Array(-4, 0.3, -3, 0.1, 0, 0, 3, 0.1, 4, 0.3)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("StandardMaterial3D_water")
+
+[node name="FreeLookCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142.688, -1.95844, 0)
+script = ExtResource("1_ig7tw")
+max_speed = 1000
+metadata/_custom_type_script = "uid://dift3bvdiu1ey"
+
+[node name="LSystemNode2" type="LSystemNode" parent="."]
+lsystem = ExtResource("4_n3k2p")
+iterations = 5
+growth_interval = 0.5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_yvxqw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.682719, -0.285898, 0.672426, 0.272908, 0.7539, 0.597625, -0.677802, 0.591521, -0.436678, 19.5256, 16.8282, -0.781486)
+shadow_enabled = true

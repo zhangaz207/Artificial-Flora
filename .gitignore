@@ -1,0 +1,45 @@
+.cache
+compile_commands.json
+.DS_Store
+
+# Adapted from:
+# <https://github.com/cyberpuffin-digital/gdexample/blob/3fd48df475de6d2fea128db0640519b7b558e867/.gitignore>
+
+# GDExtension development
+extension_api.json
+
+# Godot 4+ specific ignores
+.godot/
+
+# Ignore library files but not the gdextension file
+demo/bin/*
+!demo/bin/*.gdextension
+.sconsign*.dblite
+
+# Binaries
+*.o
+*.os
+*.so
+*.obj
+*.bc
+*.pyc
+*.pdb
+*.lib
+*.config
+*.creator
+*.creator.user
+*.files
+*.includes
+*.idb
+*.exp
+
+# Other stuff
+*.log
+
+# VSCode
+.vscode/*
+!.vscode/extensions.json
+
+# Local setup:
+
+/LOCAL_SETUP.md

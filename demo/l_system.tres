@@ -1,0 +1,9 @@
+[gd_resource type="LSystem" format=3 uid="uid://8ba332iltkk6"]
+
+[resource]
+axiom = "F"
+rules = {
+"F": "F[+F]F[-F]F"
+}
+resource_local_to_scene = true
+resource_name = "Node_test"
